@@ -23,7 +23,7 @@ class UpdateExamAPIRequest extends FormRequest
     {
         return [
             'title'=>'required|string|max:255',
-            'status'=>'required|integer|between:1,2',
+            'status'=>'required|numeric|between:1,2',
             'exam_date'=>'required',
             'subject_id'=>'required|integer'
         ];

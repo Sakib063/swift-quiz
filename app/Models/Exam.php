@@ -29,9 +29,9 @@ class Exam extends Model
 
     private function prepare_data(Request $request){
         return[
-            'name'=>$request->input('title'),
+            'title'=>$request->input('title'),
             'subject_id'=>$request->input('subject_id'),
-            'user_id'=>$request->input('user_id'),
+            'exam_date'=>$request->input('exam_date'),
             'status'=>$request->input('status'),
         ];
     }

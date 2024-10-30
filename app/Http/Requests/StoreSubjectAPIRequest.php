@@ -23,7 +23,7 @@ class StoreSubjectAPIRequest extends FormRequest
     {
         return [
             'name'=>'required|string|max:255',
-            'status'=>'required|integer|between:1,2',
+            'status'=>'required|numeric|between:1,2',
         ];
     }
 }

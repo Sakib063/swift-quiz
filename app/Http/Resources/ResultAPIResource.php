@@ -15,8 +15,9 @@ class ResultAPIResource extends JsonResource
     public function toArray(Request $request): array
     {
         return[
+            'id'=>$this->id,
             'number'=>$this->number,
-            'exam'=>$this->exam->name,
+            'exam'=>$this->exam->title,
             'user'=>$this->user->name,
             'status'=>$this->get_status(),
         ];

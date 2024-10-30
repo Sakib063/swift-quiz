@@ -41,7 +41,7 @@ class Result extends Model
     }
 
     public function get_result(){
-        $query=self::query()->get();
+        return self::query()->get();
     }
 
     public function store_result(Request $request){

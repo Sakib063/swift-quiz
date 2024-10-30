@@ -15,8 +15,10 @@ class QuestionAPIResource extends JsonResource
     public function toArray(Request $request): array
     {
         return[
-            'titile'=>$this->title,
-            'exam_id'=>$this->exam->name,
+            'id'=>$this->id,
+            'title'=>$this->title,
+            'question_number'=>$this->question_number,
+            'exam_id'=>$this->exam->title,
             'status'=>$this->get_status(),
         ];
     }

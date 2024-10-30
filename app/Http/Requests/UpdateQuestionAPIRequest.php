@@ -11,7 +11,7 @@ class UpdateQuestionAPIRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -22,7 +22,9 @@ class UpdateQuestionAPIRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'title'=>'required|string|max:255',
+            'exam_id'=>'required|numeric',
+            'status'=>'required|numeric|between:1,2',
         ];
     }
 }

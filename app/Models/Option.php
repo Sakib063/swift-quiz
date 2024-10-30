@@ -11,6 +11,8 @@ class Option extends Model
 {
     use SoftDeletes;
 
+    protected $guarded=[];
+
     public const ACTIVE=1;
     public const INACTIVE=2;
 
@@ -41,6 +43,7 @@ class Option extends Model
 
     private function prepare_data(Request $request){
         return[
+            'option_number'=>$request->input('option_number'),
             'title'=>$request->input('title'),
             'is_correct'=>$request->input('is_correct'),
             'question_id'=>$request->input('question_id'),

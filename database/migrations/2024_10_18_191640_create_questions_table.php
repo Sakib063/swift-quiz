@@ -15,6 +15,8 @@ return new class extends Migration
             $table->id();
             $table->timestamps();
             $table->softDeletes();
+            $table->integer('question_number');
+            $table->string('image')->nullable();
             $table->string('title');
             $table->unsignedBigInteger('exam_id');
             $table->tinyInteger('status')->default(1);

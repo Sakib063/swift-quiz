@@ -22,7 +22,10 @@ class UpdateOptionAPIRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'title'=>'required|string|max:255',
+            'is_correct'=>'required|numeric|between:1,2',
+            'question_id'=>'required|integer',
+            'status'=>'required|numeric|between:1,2',
         ];
     }
 }

@@ -15,8 +15,9 @@ return new class extends Migration
             $table->id();
             $table->timestamps();
             $table->softDeletes();
+            $table->integer('option_number');
             $table->string('title');
-            $table->boolean('is_correct')->default(2);
+            $table->tinyInteger('is_correct')->default(2);
             $table->unsignedBigInteger('question_id')->index();
             $table->tinyInteger('status')->default(1);
         });

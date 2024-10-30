@@ -2,7 +2,9 @@
 
 namespace App\Models;
 
+use DemeterChain\B;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -25,16 +27,21 @@ class Question extends Model
         return self::ACTIVE_LIST[$this->status];
     }
 
+    public function options(): HasMany{
+        return $this->hasMany(Option::class);
+    }
+
+    public function exam(): BelongsTo{
+        return $this->belongsTo(Exam::class);
+    }
+
     private function prepare_data(Request $request){
         return[
+            'question_number'=>$request->input('question_number'),
             'title'=>$request->input('title'),
             'exam_id'=>$request->input('exam_id'),
             'status'=>$request->input('status'),
         ];
-    }
-
-    public function options(): HasMany{
-        return $this->hasMany(Option::class);
     }
 
     public function get_question(Request $request){

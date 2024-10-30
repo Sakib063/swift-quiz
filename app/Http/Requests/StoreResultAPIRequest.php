@@ -22,7 +22,10 @@ class StoreResultAPIRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'user_id'=>'required|numeric',
+            'exam_id'=>'required|numeric',
+            'number'=>'required|numeric',
+            'status'=>'required|numeric|between:1,2',
         ];
     }
 }

@@ -15,8 +15,10 @@ class OptionAPIResource extends JsonResource
     public function toArray(Request $request): array
     {
         return[
+            'id'=>$this->id,
+            'option_number'=>$this->option_number,
             'title'=>$this->title,
-            'is_correct'=>$this->is_correct,
+            'is_correct'=>$this->get_answer(),
             'question_id'=>$this->question_id,
             'status'=>$this->get_status(),
         ];
